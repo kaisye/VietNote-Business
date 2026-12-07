@@ -70,9 +70,6 @@ jobs:
           - name: Windows x64
             runner: windows-2022
             script: windows.sh
-          - name: Linux x64
-            runner: ubuntu-22.04
-            script: linux.sh
     runs-on: ${{ matrix.runner }}
     # Apple's notary queue sometimes holds a submission for most of an hour.
     timeout-minutes: 150
@@ -104,13 +101,6 @@ jobs:
 
       - name: Set up Rust
         uses: dtolnay/rust-toolchain@stable
-
-      - name: Install system packages
-        if: runner.os == 'Linux'
-        run: |
-          sudo apt-get update -qq >/dev/null
-          sudo apt-get install -y -qq build-essential pkg-config libwebkit2gtk-4.1-dev libxdo-dev \
-            libayatana-appindicator3-dev librsvg2-dev libssl-dev libasound2-dev libpulse-dev libdbus-1-dev >/dev/null
 
       - name: Build
         env:
