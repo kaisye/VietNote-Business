@@ -61,14 +61,10 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          # VinaNote (API) and VinaNote Offline (the recognition model bundled) for each platform.
+          # VinaNote (API) and VinaNote Offline (the recognition model bundled) for macOS Apple Silicon and Windows.
           - name: macOS Apple Silicon
             runner: macos-15
             script: macos.sh aarch64
-            edition: api
-          - name: macOS Intel
-            runner: macos-15-intel
-            script: macos.sh x64
             edition: api
           - name: Windows x64
             runner: windows-2022
@@ -77,10 +73,6 @@ jobs:
           - name: Offline, macOS Apple Silicon
             runner: macos-15
             script: macos.sh aarch64
-            edition: offline
-          - name: Offline, macOS Intel
-            runner: macos-15-intel
-            script: macos.sh x64
             edition: offline
           - name: Offline, Windows x64
             runner: windows-2022
